@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+ad() {
+    [[ $# -eq 1 ]] || { echo "Usage: ad <path>" >&2; return 1; }
+    if [[ "$1" == */ ]]; then
+        mkdir -p "$1"
+    else
+        mkdir -p "$(dirname "$1")" && touch "$1"
+    fi 2>/dev/null || { echo "Error: Failed to create '$1'" >&2; return 1; }
+}
+
+# If script is being executed (not sourced), run the function
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+    ad "$@"
+fi
